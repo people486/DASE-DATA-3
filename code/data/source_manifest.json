@@ -1,0 +1,308 @@
+{
+  "collected_at": "2026-12-11T22:16:49.183828+08:00",
+  "method": "豆瓣公开移动网页 JSON 接口，低频采集；不登录、不采集账号信息",
+  "index_url": "https://movie.douban.com/top250",
+  "records": [
+    {
+      "douban_id": "1292052",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292052",
+          "file": "1292052.json",
+          "sha256": "8885a43d3b1ad3414b81f3ac08bb4916f99efec43afab2ee66a9405e574702d0"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292052/interests?count=2&start=0&order_by=hot",
+          "file": "1292052_comments.json",
+          "sha256": "640fb7bbfe56875ce63595127fd0c4e1738841999c20aa5835f2b6344e7aee02"
+        }
+      ]
+    },
+    {
+      "douban_id": "1291546",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1291546",
+          "file": "1291546.json",
+          "sha256": "515006a20120ec74805407d680f233ae9bebc8084dccff157598fb8a39e56124"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1291546/interests?count=2&start=0&order_by=hot",
+          "file": "1291546_comments.json",
+          "sha256": "11cdc8612200293d8387be094e9ad2c5d7dcdafc8854644e32e1adea87799d45"
+        }
+      ]
+    },
+    {
+      "douban_id": "1292722",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292722",
+          "file": "1292722.json",
+          "sha256": "6105634379a168e3f29c7ed6c2c908bd0edfb4470f3675bc1265659834dccd07"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292722/interests?count=2&start=0&order_by=hot",
+          "file": "1292722_comments.json",
+          "sha256": "608cfa608c68ca54542e931b68b6806f24ad5d799b9ead9ed98857fa0c6a2951"
+        }
+      ]
+    },
+    {
+      "douban_id": "1292720",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292720",
+          "file": "1292720.json",
+          "sha256": "89162f549fd7821965acd6b40360b08f161726ed0df0db29f67b55087e92e298"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292720/interests?count=2&start=0&order_by=hot",
+          "file": "1292720_comments.json",
+          "sha256": "524939ea1ac29aa7384e937fc05147b409a03ca2bae14b8713eb7cd28cb83394"
+        }
+      ]
+    },
+    {
+      "douban_id": "1291561",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1291561",
+          "file": "1291561.json",
+          "sha256": "26f51721707a90874b64adc25aced0e53d7f95c8f960e35048acf26a12673510"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1291561/interests?count=2&start=0&order_by=hot",
+          "file": "1291561_comments.json",
+          "sha256": "8c0c4e4131e1ac7c30e3681e11a6aed212d3cc3cb5016f806497f33f75a7efb7"
+        }
+      ]
+    },
+    {
+      "douban_id": "1889243",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1889243",
+          "file": "1889243.json",
+          "sha256": "bbc8177d8927a67616f93117d9088bf8e6d44fedf5348dd7f9a5a54a04458c9e"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1889243/interests?count=2&start=0&order_by=hot",
+          "file": "1889243_comments.json",
+          "sha256": "4413ba8d1a4a3a0c4269de034bc8f35278443e6dd4ca8e3de0e89dc63f0917c6"
+        }
+      ]
+    },
+    {
+      "douban_id": "1292063",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292063",
+          "file": "1292063.json",
+          "sha256": "e6e2dbebad8743948ba112e73b8853fb154831599fa1936fd89b1020e9fb9439"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292063/interests?count=2&start=0&order_by=hot",
+          "file": "1292063_comments.json",
+          "sha256": "8951769cd11171bf2fea012e04fcc7776488fe5283b76c96ebf88ab058785a6d"
+        }
+      ]
+    },
+    {
+      "douban_id": "1295644",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1295644",
+          "file": "1295644.json",
+          "sha256": "9e88b09bc2f65a7060f9f29fc581e348d697bc2e77cca6a92f76727da143825d"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1295644/interests?count=2&start=0&order_by=hot",
+          "file": "1295644_comments.json",
+          "sha256": "679f014383bd04a910679cf7adc747f6126f1594c12dbc1873dd2dd60dd61cd5"
+        }
+      ]
+    },
+    {
+      "douban_id": "3541415",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/3541415",
+          "file": "3541415.json",
+          "sha256": "46694aa2bc81bf27615c63e9ab44c0c5ea8b169337046d7cd541c96979d88828"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/3541415/interests?count=2&start=0&order_by=hot",
+          "file": "3541415_comments.json",
+          "sha256": "60dc43fbd9e4afa068175fa88c60ef016a493a4d53db7da9d3bd856209850d30"
+        }
+      ]
+    },
+    {
+      "douban_id": "1292064",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292064",
+          "file": "1292064.json",
+          "sha256": "92183be17ec5e01de6930a1b7f2fdfeffe32730a94dee9cb2d2a3c0d03292d0a"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292064/interests?count=2&start=0&order_by=hot",
+          "file": "1292064_comments.json",
+          "sha256": "b98ca83916335e72929d093ecf158e6268421f6ef0fb59beb84bc96faa78d655"
+        }
+      ]
+    },
+    {
+      "douban_id": "1295124",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1295124",
+          "file": "1295124.json",
+          "sha256": "2f804b4a5bf1aacb8634e9e349afeaf791d3a96a0612ebd1fa150279919acdfc"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1295124/interests?count=2&start=0&order_by=hot",
+          "file": "1295124_comments.json",
+          "sha256": "36b7a8e4ce3586c6361f053f540779110a6b6cf720990291abca027fd1d4ccaa"
+        }
+      ]
+    },
+    {
+      "douban_id": "3011091",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/3011091",
+          "file": "3011091.json",
+          "sha256": "880578e9baaed13999fa84882291eb8cfc738a199db25424ca9a5abeff1e6657"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/3011091/interests?count=2&start=0&order_by=hot",
+          "file": "3011091_comments.json",
+          "sha256": "9f5244149a107f5245d0146fbd54be56c38b937915e9c8cd9807eec1c378b7b1"
+        }
+      ]
+    },
+    {
+      "douban_id": "1292001",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292001",
+          "file": "1292001.json",
+          "sha256": "4fcbaaa1341432683e185cd963d6036a95415b4b481902641be2814e94418d7c"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1292001/interests?count=2&start=0&order_by=hot",
+          "file": "1292001_comments.json",
+          "sha256": "2800a33a403aff1ce3cf719b6a7026b3e9ab1dfe9fc6560534953e2b20b842f6"
+        }
+      ]
+    },
+    {
+      "douban_id": "25662329",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/25662329",
+          "file": "25662329.json",
+          "sha256": "12ce5e152ae8445eca86d674739b0be0a41f0f0726d723734556b4ee90a42c90"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/25662329/interests?count=2&start=0&order_by=hot",
+          "file": "25662329_comments.json",
+          "sha256": "7cddc0568954591b73d52db58f02f9da37c65a3b99b3a7d7fb54712b01de2c60"
+        }
+      ]
+    },
+    {
+      "douban_id": "3793023",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/3793023",
+          "file": "3793023.json",
+          "sha256": "2cc2da197b46ac4dac9614cd9a0a283dfbd66d3a77a43d056219f74b0ae5b34f"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/3793023/interests?count=2&start=0&order_by=hot",
+          "file": "3793023_comments.json",
+          "sha256": "c2eb0943b8e8dc3bfa36bccd49638ec302a84695d9beb7bb14620a73d5282d14"
+        }
+      ]
+    },
+    {
+      "douban_id": "2131459",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/2131459",
+          "file": "2131459.json",
+          "sha256": "5e46bb8438dfa459655b8d5717593f39239aef924c94311a7933af3a73f7f0fb"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/2131459/interests?count=2&start=0&order_by=hot",
+          "file": "2131459_comments.json",
+          "sha256": "fb991a8e711ae2b1eb92e4c34d94f9c9bdd36d76bfb7bf2b6382299e4836c0a3"
+        }
+      ]
+    },
+    {
+      "douban_id": "1291549",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1291549",
+          "file": "1291549.json",
+          "sha256": "e2a3c3aa8a44c1531205c60865a5f33584061a5c5827695ed23da284686251cf"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1291549/interests?count=2&start=0&order_by=hot",
+          "file": "1291549_comments.json",
+          "sha256": "95ddde9ca0468eb54e24246a919a121d0c3672be8b8a95f17dd7c572228ad714"
+        }
+      ]
+    },
+    {
+      "douban_id": "1307914",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1307914",
+          "file": "1307914.json",
+          "sha256": "ba33c6977ad6d576d9e312218cfad71c43c846ab8ef74b2116ea1bb7f6276e46"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1307914/interests?count=2&start=0&order_by=hot",
+          "file": "1307914_comments.json",
+          "sha256": "689f2cf63fdef80dc1ac8f5ebfed169629f886ba2913c0c8b2daf5951a22c394"
+        }
+      ]
+    },
+    {
+      "douban_id": "1296141",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1296141",
+          "file": "1296141.json",
+          "sha256": "cba6c9c38d001ee9e81e85ee723565b00abc12b0d708eb59744bf331d4c28105"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/1296141/interests?count=2&start=0&order_by=hot",
+          "file": "1296141_comments.json",
+          "sha256": "991d41e3eda502af83cd5817e5edc5bc1a770475297dd1a3eff29d7e93d089e3"
+        }
+      ]
+    },
+    {
+      "douban_id": "20495023",
+      "requests": [
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/20495023",
+          "file": "20495023.json",
+          "sha256": "fdde9e1dd8156f83732adfc19e0e619ce7e78356365b38cbf230f6ebecce62a0"
+        },
+        {
+          "url": "https://m.douban.com/rexxar/api/v2/movie/20495023/interests?count=2&start=0&order_by=hot",
+          "file": "20495023_comments.json",
+          "sha256": "5a8887d1b0336cedf62fa6bff9982b3b3653fe442227e17ebfdfc4a5baf37928"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

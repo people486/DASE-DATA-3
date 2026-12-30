@@ -1,0 +1,4359 @@
+{
+  "started_at": "2026-12-11T22:30:26+08:00",
+  "finished_at": "2026-12-11T22:30:49+08:00",
+  "database": "new_douban_test",
+  "engine": "PostgreSQL，Flask test_client执行真实SQL，未使用SQLite或模拟数据库",
+  "summary": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "errors": 0,
+    "successful": true
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "name": "示例电影与来源短评可查询",
+      "steps": "读取作品列表、详情及标签",
+      "input": "独立测试库中3部电影、2个标签、1条来源短评",
+      "expected": "作品3条；详情字段完整；来源评分与短评可见；本站评分人数为0",
+      "status": "PASS",
+      "actual": "HTTP状态：200×3；本站统计实测(均分/人数)：无/0；全部断言通过。",
+      "details": [
+        {
+          "method": "GET",
+          "url": "/api/movies",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:27.037067+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              {
+                "id": 2,
+                "douban_id": "test-002",
+                "title": "课堂测试电影乙",
+                "year": 2002,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-002/",
+                "source_rating": 8.8,
+                "fetched_at": "2026-12-11T22:30:27.037067+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情"
+                ]
+              },
+              {
+                "id": 3,
+                "douban_id": "test-003",
+                "title": "另一部测试片",
+                "year": 2003,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-003/",
+                "source_rating": 9.9,
+                "fetched_at": "2026-12-11T22:30:27.037067+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": []
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:27.037067+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/tags",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              "剧情",
+              "喜剧"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "注册、密码散列及登录状态",
+      "steps": "注册新账号，读取当前身份并检查数据库",
+      "input": "用户名test_new、密码DemoPass123!、昵称新同学",
+      "expected": "注册成功且自动登录；返回不含密码；数据库散列能校验原密码",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×1；SQL查询值：已生成密码散列并通过原密码校验；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/register",
+          "input": {
+            "username": "test_new",
+            "password": "DemoPass123!",
+            "nickname": "新同学"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 4,
+              "username": "test_new",
+              "nickname": "新同学",
+              "created_at": "2026-12-11T22:30:28.146511+08:00"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/me",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 4,
+              "username": "test_new",
+              "nickname": "新同学",
+              "created_at": "2026-12-11T22:30:28.146511+08:00"
+            }
+          }
+        },
+        {
+          "sql": "SELECT password_hash FROM users WHERE id=%s",
+          "actual": "pbkdf2:sha256:260000$ovKOpzvesN9OLWjK$ebf2071f5fc4e01d7f535d3edd8cb6dcbb99a519452ad4f8dca06ea6b734ea0b"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "重复用户名拦截",
+      "steps": "再次注册已有用户名",
+      "input": "test_alice",
+      "expected": "HTTP409，数据库仍只有一个同名用户",
+      "status": "PASS",
+      "actual": "HTTP状态：409×1；SQL查询值：1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/register",
+          "input": {
+            "username": "test_alice",
+            "password": "DemoPass123!",
+            "nickname": "重名"
+          },
+          "status_code": 409,
+          "response": {
+            "ok": false,
+            "error": "记录已存在，不能重复提交；已有评分请使用修改。"
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM users WHERE username='test_alice'",
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "登录与退出登录",
+      "steps": "先用错误密码登录，再正确登录，最后退出",
+      "input": "test_alice，错误密码及DemoPass123!",
+      "expected": "错误密码401；正确登录成功；退出后me为空且写操作401",
+      "status": "PASS",
+      "actual": "HTTP状态：200×4、401×2；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/login",
+          "input": {
+            "username": "test_alice",
+            "password": "wrong"
+          },
+          "status_code": 401,
+          "response": {
+            "ok": false,
+            "error": "用户名或密码不正确。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/login",
+          "input": {
+            "username": "test_alice",
+            "password": "DemoPass123!"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "created_at": "2026-12-11T22:30:29.169063+08:00"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/me",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "created_at": "2026-12-11T22:30:29.169063+08:00"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/logout",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/me",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "想看"
+          },
+          "status_code": 401,
+          "response": {
+            "ok": false,
+            "error": "请先登录。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "访客浏览与登录限制",
+      "steps": "访客浏览电影，再尝试发表短评、建片单和读取动态",
+      "input": "无登录Cookie",
+      "expected": "浏览200；需登录操作401",
+      "status": "PASS",
+      "actual": "HTTP状态：200×2、401×3；全部断言通过。",
+      "details": [
+        {
+          "method": "GET",
+          "url": "/api/movies",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:29.690686+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              {
+                "id": 2,
+                "douban_id": "test-002",
+                "title": "课堂测试电影乙",
+                "year": 2002,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-002/",
+                "source_rating": 8.8,
+                "fetched_at": "2026-12-11T22:30:29.690686+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情"
+                ]
+              },
+              {
+                "id": 3,
+                "douban_id": "test-003",
+                "title": "另一部测试片",
+                "year": 2003,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-003/",
+                "source_rating": 9.9,
+                "fetched_at": "2026-12-11T22:30:29.690686+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": []
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/me",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "未登录"
+          },
+          "status_code": 401,
+          "response": {
+            "ok": false,
+            "error": "请先登录。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections",
+          "input": {
+            "name": "未登录片单",
+            "description": ""
+          },
+          "status_code": 401,
+          "response": {
+            "ok": false,
+            "error": "请先登录。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/feed",
+          "input": null,
+          "status_code": 401,
+          "response": {
+            "ok": false,
+            "error": "请先登录。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "名称搜索与标签筛选",
+      "steps": "分别搜索标题、标签和组合条件",
+      "input": "q=电影乙；tag=喜剧；q=电影且tag=剧情",
+      "expected": "分别命中乙1部、甲1部、甲乙2部；不存在关键词返回空列表",
+      "status": "PASS",
+      "actual": "HTTP状态：200×4；全部断言通过。",
+      "details": [
+        {
+          "method": "GET",
+          "url": "/api/movies",
+          "input": {
+            "q": "电影乙"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 2,
+                "douban_id": "test-002",
+                "title": "课堂测试电影乙",
+                "year": 2002,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-002/",
+                "source_rating": 8.8,
+                "fetched_at": "2026-12-11T22:30:30.200604+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies",
+          "input": {
+            "tag": "喜剧"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:30.200604+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies",
+          "input": {
+            "q": "电影",
+            "tag": "剧情"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:30.200604+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              {
+                "id": 2,
+                "douban_id": "test-002",
+                "title": "课堂测试电影乙",
+                "year": 2002,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-002/",
+                "source_rating": 8.8,
+                "fetched_at": "2026-12-11T22:30:30.200604+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies",
+          "input": {
+            "q": "完全不存在的关键词"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "状态标记与评分相互独立",
+      "steps": "依次设为想看、在看、看过，再移除状态",
+      "input": "3个合法状态",
+      "expected": "状态每次正确读取；没有生成评分记录；移除后状态为空",
+      "status": "PASS",
+      "actual": "HTTP状态：200×8；本站统计实测(均分/人数)：无/0；SQL查询值：0；全部断言通过。",
+      "details": [
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "想看"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:30.806059+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": "想看",
+              "own_review": null
+            }
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "在看"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:30.806059+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": "在看",
+              "own_review": null
+            }
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "看过"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:30.806059+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": "看过",
+              "own_review": null
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/movies/1/status",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:30.806059+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM reviews",
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "评分短评发表、修改、删除",
+      "steps": "发表5星短评，修改为4星，再删除",
+      "input": "rating=5→4，content=初评→修改后",
+      "expected": "作者与内容正确；均分5→4→空；评分人数1→1→0",
+      "status": "PASS",
+      "actual": "HTTP状态：200×7、201×1；本站统计实测(均分/人数)：5.0/1 → 4.0/1 → 无/0；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "初评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "初评",
+              "created_at": "2026-12-11T22:30:32.099587+08:00",
+              "updated_at": "2026-12-11T22:30:32.099587+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:31.652737+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "初评",
+                  "created_at": "2026-12-11T22:30:32.099587+08:00",
+                  "updated_at": "2026-12-11T22:30:32.099587+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "初评",
+                "created_at": "2026-12-11T22:30:32.099587+08:00",
+                "updated_at": "2026-12-11T22:30:32.099587+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/reviews/1",
+          "input": {
+            "rating": 4,
+            "content": "修改后"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 4,
+              "content": "修改后",
+              "created_at": "2026-12-11T22:30:32.099587+08:00",
+              "updated_at": "2026-12-11T22:30:32.289576+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:31.652737+08:00",
+                "avg_rating": 4.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 1,
+                "5": 0
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 4,
+                  "content": "修改后",
+                  "created_at": "2026-12-11T22:30:32.099587+08:00",
+                  "updated_at": "2026-12-11T22:30:32.289576+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 4,
+                "content": "修改后",
+                "created_at": "2026-12-11T22:30:32.099587+08:00",
+                "updated_at": "2026-12-11T22:30:32.289576+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:31.652737+08:00",
+                "avg_rating": 4.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 1,
+                "5": 0
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 4,
+                  "content": "修改后",
+                  "created_at": "2026-12-11T22:30:32.099587+08:00",
+                  "updated_at": "2026-12-11T22:30:32.289576+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 4,
+                "content": "修改后",
+                "created_at": "2026-12-11T22:30:32.099587+08:00",
+                "updated_at": "2026-12-11T22:30:32.289576+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/reviews/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:31.652737+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:31.652737+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "同用户同作品禁止重复评分",
+      "steps": "同一账号连续两次创建评分",
+      "input": "同一电影先5星后1星",
+      "expected": "第二次409；保留原5星且总人数1",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×1、409×1；本站统计实测(均分/人数)：5.0/1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:33.150733+08:00",
+              "updated_at": "2026-12-11T22:30:33.150733+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 1,
+            "content": "重复"
+          },
+          "status_code": 409,
+          "response": {
+            "ok": false,
+            "error": "记录已存在，不能重复提交；已有评分请使用修改。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:32.670811+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:33.150733+08:00",
+                  "updated_at": "2026-12-11T22:30:33.150733+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "测试短评",
+                "created_at": "2026-12-11T22:30:33.150733+08:00",
+                "updated_at": "2026-12-11T22:30:33.150733+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "API拦截非法评分与空短评",
+      "steps": "提交越界星级、非整数、布尔值及空内容",
+      "input": "rating=0、6、1.5、true；rating=null且content为空白",
+      "expected": "全部400；数据库没有新增评分",
+      "status": "PASS",
+      "actual": "HTTP状态：400×5；SQL查询值：0；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 0,
+            "content": "非法星级"
+          },
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "评分必须是 1 到 5 的整数，也可以留空。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 6,
+            "content": "非法星级"
+          },
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "评分必须是 1 到 5 的整数，也可以留空。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 1.5,
+            "content": "非法星级"
+          },
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "评分必须是 1 到 5 的整数，也可以留空。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": true,
+            "content": "非法星级"
+          },
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "评分必须是 1 到 5 的整数，也可以留空。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": null,
+            "content": "   "
+          },
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "评分和短评至少填写一项。"
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM reviews",
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "仅短评不计入评分人数",
+      "steps": "发表无评分短评，再由其他用户评分",
+      "input": "甲rating=null，乙rating=4",
+      "expected": "短评数2；评分人数1；均分4；各星级人数合计1",
+      "status": "PASS",
+      "actual": "HTTP状态：200×2、201×2；本站统计实测(均分/人数)：无/0 → 4.0/1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": null,
+            "content": "只写短评，不评分"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": null,
+              "content": "只写短评，不评分",
+              "created_at": "2026-12-11T22:30:34.468144+08:00",
+              "updated_at": "2026-12-11T22:30:34.468144+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:34.022813+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": null,
+                  "content": "只写短评，不评分",
+                  "created_at": "2026-12-11T22:30:34.468144+08:00",
+                  "updated_at": "2026-12-11T22:30:34.468144+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": null,
+                "content": "只写短评，不评分",
+                "created_at": "2026-12-11T22:30:34.468144+08:00",
+                "updated_at": "2026-12-11T22:30:34.468144+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 4,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 2,
+              "user_id": 2,
+              "movie_id": 1,
+              "rating": 4,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:34.657398+08:00",
+              "updated_at": "2026-12-11T22:30:34.657398+08:00",
+              "username": "test_bob",
+              "nickname": "乙同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:34.022813+08:00",
+                "avg_rating": 4.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 1,
+                "5": 0
+              },
+              "reviews": [
+                {
+                  "id": 2,
+                  "user_id": 2,
+                  "movie_id": 1,
+                  "rating": 4,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:34.657398+08:00",
+                  "updated_at": "2026-12-11T22:30:34.657398+08:00",
+                  "username": "test_bob",
+                  "nickname": "乙同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                },
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": null,
+                  "content": "只写短评，不评分",
+                  "created_at": "2026-12-11T22:30:34.468144+08:00",
+                  "updated_at": "2026-12-11T22:30:34.468144+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": null,
+                "content": "只写短评，不评分",
+                "created_at": "2026-12-11T22:30:34.468144+08:00",
+                "updated_at": "2026-12-11T22:30:34.468144+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "新增修改删除后的均分和星级分布",
+      "steps": "甲打5星乙打3星，乙改1星，再删除乙评分",
+      "input": "5+3；5+1；仅5",
+      "expected": "均分4→3→5，人数2→2→1，星级分布同步正确",
+      "status": "PASS",
+      "actual": "HTTP状态：200×5、201×2；本站统计实测(均分/人数)：4.0/2 → 3.0/2 → 5.0/1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:35.175791+08:00",
+              "updated_at": "2026-12-11T22:30:35.175791+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 3,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 2,
+              "user_id": 2,
+              "movie_id": 1,
+              "rating": 3,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:35.222711+08:00",
+              "updated_at": "2026-12-11T22:30:35.222711+08:00",
+              "username": "test_bob",
+              "nickname": "乙同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:34.739552+08:00",
+                "avg_rating": 4.0,
+                "rating_count": 2,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 2,
+                  "user_id": 2,
+                  "movie_id": 1,
+                  "rating": 3,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:35.222711+08:00",
+                  "updated_at": "2026-12-11T22:30:35.222711+08:00",
+                  "username": "test_bob",
+                  "nickname": "乙同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                },
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:35.175791+08:00",
+                  "updated_at": "2026-12-11T22:30:35.175791+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "测试短评",
+                "created_at": "2026-12-11T22:30:35.175791+08:00",
+                "updated_at": "2026-12-11T22:30:35.175791+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/reviews/2",
+          "input": {
+            "rating": 1,
+            "content": "改为1星"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 2,
+              "user_id": 2,
+              "movie_id": 1,
+              "rating": 1,
+              "content": "改为1星",
+              "created_at": "2026-12-11T22:30:35.222711+08:00",
+              "updated_at": "2026-12-11T22:30:35.315937+08:00",
+              "username": "test_bob",
+              "nickname": "乙同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:34.739552+08:00",
+                "avg_rating": 3.0,
+                "rating_count": 2,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 1,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 2,
+                  "user_id": 2,
+                  "movie_id": 1,
+                  "rating": 1,
+                  "content": "改为1星",
+                  "created_at": "2026-12-11T22:30:35.222711+08:00",
+                  "updated_at": "2026-12-11T22:30:35.315937+08:00",
+                  "username": "test_bob",
+                  "nickname": "乙同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                },
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:35.175791+08:00",
+                  "updated_at": "2026-12-11T22:30:35.175791+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "测试短评",
+                "created_at": "2026-12-11T22:30:35.175791+08:00",
+                "updated_at": "2026-12-11T22:30:35.175791+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/reviews/2",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:34.739552+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:35.175791+08:00",
+                  "updated_at": "2026-12-11T22:30:35.175791+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "测试短评",
+                "created_at": "2026-12-11T22:30:35.175791+08:00",
+                "updated_at": "2026-12-11T22:30:35.175791+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "高分榜按本站评分排序",
+      "steps": "分别为两部电影打3星和5星，读取高分榜",
+      "input": "甲电影3星、乙电影5星、另一部无本站评分",
+      "expected": "乙排在甲前；原站高分不影响本站排序；标签关联不重复计算",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×2；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 3,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 3,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:35.911995+08:00",
+              "updated_at": "2026-12-11T22:30:35.911995+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/2/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 2,
+              "user_id": 1,
+              "movie_id": 2,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:35.951329+08:00",
+              "updated_at": "2026-12-11T22:30:35.951329+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影乙",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies",
+          "input": {
+            "sort": "rating"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 2,
+                "douban_id": "test-002",
+                "title": "课堂测试电影乙",
+                "year": 2002,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-002/",
+                "source_rating": 8.8,
+                "fetched_at": "2026-12-11T22:30:35.482068+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情"
+                ]
+              },
+              {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:35.482068+08:00",
+                "avg_rating": 3.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              {
+                "id": 3,
+                "douban_id": "test-003",
+                "title": "另一部测试片",
+                "year": 2003,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-003/",
+                "source_rating": 9.9,
+                "fetched_at": "2026-12-11T22:30:35.482068+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "name": "SQL直接写入非法星级被约束拦截",
+      "steps": "绕过API直接插入rating为0和6的记录",
+      "input": "rating=0、6",
+      "expected": "两次SQLSTATE23514；没有写入非法记录",
+      "status": "PASS",
+      "actual": "SQLSTATE：23514、23514；SQL查询值：0；全部断言通过。",
+      "details": [
+        {
+          "sql": "INSERT INTO reviews(user_id,movie_id,rating,content) VALUES (%s,%s,%s,%s)",
+          "input": [
+            1,
+            1,
+            0,
+            "直接SQL"
+          ],
+          "sqlstate": "23514"
+        },
+        {
+          "sql": "INSERT INTO reviews(user_id,movie_id,rating,content) VALUES (%s,%s,%s,%s)",
+          "input": [
+            1,
+            1,
+            6,
+            "直接SQL"
+          ],
+          "sqlstate": "23514"
+        },
+        {
+          "sql": "SELECT count(*) FROM reviews",
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "name": "SQL唯一约束与外键",
+      "steps": "直接插入重复评分和不存在用户的评分",
+      "input": "同一user_id/movie_id；user_id=999999",
+      "expected": "分别SQLSTATE23505和23503；现有记录不变",
+      "status": "PASS",
+      "actual": "HTTP状态：201×1；SQLSTATE：23505、23503；SQL查询值：1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:36.987402+08:00",
+              "updated_at": "2026-12-11T22:30:36.987402+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "sql": "INSERT INTO reviews(user_id,movie_id,rating,content) VALUES (%s,%s,%s,%s)",
+          "input": [
+            1,
+            1,
+            2,
+            "重复SQL"
+          ],
+          "sqlstate": "23505"
+        },
+        {
+          "sql": "INSERT INTO reviews(user_id,movie_id,rating,content) VALUES (%s,%s,%s,%s)",
+          "input": [
+            999999,
+            1,
+            2,
+            "外键SQL"
+          ],
+          "sqlstate": "23503"
+        },
+        {
+          "sql": "SELECT count(*) FROM reviews",
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "name": "点赞、重复点赞与本人点赞限制",
+      "steps": "乙点赞甲短评，重复点赞，再尝试本人点赞",
+      "input": "同一短评两次点赞；作者给自己点赞",
+      "expected": "首赞成功；重复409；本人点赞400；总数为1",
+      "status": "PASS",
+      "actual": "HTTP状态：200×2、201×1、400×1、409×1；本站统计实测(均分/人数)：5.0/1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:37.561931+08:00",
+              "updated_at": "2026-12-11T22:30:37.561931+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 409,
+          "response": {
+            "ok": false,
+            "error": "记录已存在，不能重复提交；已有评分请使用修改。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "只能给其他用户的短评点赞。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:37.117035+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:37.561931+08:00",
+                  "updated_at": "2026-12-11T22:30:37.561931+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 1,
+                  "liked": true
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "name": "取消点赞后总数正确",
+      "steps": "乙点赞后取消",
+      "input": "POST后DELETE同一like路径",
+      "expected": "点赞数1→0；当前用户liked=false",
+      "status": "PASS",
+      "actual": "HTTP状态：200×3、201×1；本站统计实测(均分/人数)：5.0/1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:38.194184+08:00",
+              "updated_at": "2026-12-11T22:30:38.194184+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:37.758791+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:38.194184+08:00",
+                  "updated_at": "2026-12-11T22:30:38.194184+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "name": "删除短评级联清理点赞",
+      "steps": "乙点赞甲短评后，由甲删除短评",
+      "input": "1条短评、1次点赞",
+      "expected": "短评及其点赞均被删除，其他数据可正常查询",
+      "status": "PASS",
+      "actual": "HTTP状态：200×3、201×1；本站统计实测(均分/人数)：无/0；SQL查询值：0；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:38.784314+08:00",
+              "updated_at": "2026-12-11T22:30:38.784314+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/reviews/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM review_likes WHERE review_id=%s",
+          "actual": 0
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:38.357231+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "name": "关注与粉丝列表",
+      "steps": "甲关注乙，读取用户列表和双方主页",
+      "input": "甲→乙",
+      "expected": "甲following包含乙；乙followers包含甲；用户列表关注标记正确",
+      "status": "PASS",
+      "actual": "HTTP状态：200×4；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/users/2/follow",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/users/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "user": {
+                "id": 1,
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "created_at": "2026-12-11T22:30:39.172892+08:00",
+                "follower_count": 0,
+                "following_count": 1,
+                "is_following": false
+              },
+              "statuses": [],
+              "reviews": [],
+              "collections": [],
+              "followers": [],
+              "following": [
+                {
+                  "id": 2,
+                  "username": "test_bob",
+                  "nickname": "乙同学",
+                  "created_at": "2026-12-11T22:30:39.270960+08:00",
+                  "follower_count": 1,
+                  "following_count": 0,
+                  "is_following": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/users/2",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "user": {
+                "id": 2,
+                "username": "test_bob",
+                "nickname": "乙同学",
+                "created_at": "2026-12-11T22:30:39.270960+08:00",
+                "follower_count": 1,
+                "following_count": 0,
+                "is_following": true
+              },
+              "statuses": [],
+              "reviews": [],
+              "collections": [],
+              "followers": [
+                {
+                  "id": 1,
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "created_at": "2026-12-11T22:30:39.172892+08:00",
+                  "follower_count": 0,
+                  "following_count": 1,
+                  "is_following": false
+                }
+              ],
+              "following": []
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/users",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 1,
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "created_at": "2026-12-11T22:30:39.172892+08:00",
+                "follower_count": 0,
+                "following_count": 1,
+                "is_following": false
+              },
+              {
+                "id": 2,
+                "username": "test_bob",
+                "nickname": "乙同学",
+                "created_at": "2026-12-11T22:30:39.270960+08:00",
+                "follower_count": 1,
+                "following_count": 0,
+                "is_following": true
+              },
+              {
+                "id": 3,
+                "username": "test_carol",
+                "nickname": "丙同学",
+                "created_at": "2026-12-11T22:30:39.371965+08:00",
+                "follower_count": 0,
+                "following_count": 0,
+                "is_following": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "name": "重复关注和自关注拦截",
+      "steps": "甲关注乙两次，再关注自己",
+      "input": "甲→乙两次，甲→甲",
+      "expected": "重复409；自关注400；数据库仅一条关系",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、400×1、409×1；SQL查询值：1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/users/2/follow",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/users/2/follow",
+          "input": null,
+          "status_code": 409,
+          "response": {
+            "ok": false,
+            "error": "记录已存在，不能重复提交；已有评分请使用修改。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/users/1/follow",
+          "input": null,
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "不能关注自己。"
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM follows",
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "name": "取消关注",
+      "steps": "甲关注乙后取消，再读取双方列表",
+      "input": "POST后DELETE同一follow路径",
+      "expected": "关注列表和粉丝列表恢复为空",
+      "status": "PASS",
+      "actual": "HTTP状态：200×4；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/users/2/follow",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/users/2/follow",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/users/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "user": {
+                "id": 1,
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "created_at": "2026-12-11T22:30:40.438509+08:00",
+                "follower_count": 0,
+                "following_count": 0,
+                "is_following": false
+              },
+              "statuses": [],
+              "reviews": [],
+              "collections": [],
+              "followers": [],
+              "following": []
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/users/2",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "user": {
+                "id": 2,
+                "username": "test_bob",
+                "nickname": "乙同学",
+                "created_at": "2026-12-11T22:30:40.537910+08:00",
+                "follower_count": 0,
+                "following_count": 0,
+                "is_following": false
+              },
+              "statuses": [],
+              "reviews": [],
+              "collections": [],
+              "followers": [],
+              "following": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "name": "关注用户近期动态",
+      "steps": "甲关注乙，乙与丙分别发短评，读取甲的动态",
+      "input": "乙有两条记录、丙有一条；甲只关注乙",
+      "expected": "动态只含乙的两条记录，并按发表时间倒序",
+      "status": "PASS",
+      "actual": "HTTP状态：200×2、201×3；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/users/2/follow",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 4,
+            "content": "乙的第一条"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 2,
+              "movie_id": 1,
+              "rating": 4,
+              "content": "乙的第一条",
+              "created_at": "2026-12-11T22:30:41.302167+08:00",
+              "updated_at": "2026-12-11T22:30:41.302167+08:00",
+              "username": "test_bob",
+              "nickname": "乙同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/2/reviews",
+          "input": {
+            "rating": 5,
+            "content": "乙的第二条"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 2,
+              "user_id": 2,
+              "movie_id": 2,
+              "rating": 5,
+              "content": "乙的第二条",
+              "created_at": "2026-12-11T22:30:41.342877+08:00",
+              "updated_at": "2026-12-11T22:30:41.342877+08:00",
+              "username": "test_bob",
+              "nickname": "乙同学",
+              "movie_title": "课堂测试电影乙",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 1,
+            "content": "不应出现在甲动态中"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 3,
+              "user_id": 3,
+              "movie_id": 1,
+              "rating": 1,
+              "content": "不应出现在甲动态中",
+              "created_at": "2026-12-11T22:30:41.382916+08:00",
+              "updated_at": "2026-12-11T22:30:41.382916+08:00",
+              "username": "test_carol",
+              "nickname": "丙同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/feed",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 2,
+                "user_id": 2,
+                "movie_id": 2,
+                "rating": 5,
+                "content": "乙的第二条",
+                "created_at": "2026-12-11T22:30:41.342877+08:00",
+                "updated_at": "2026-12-11T22:30:41.342877+08:00",
+                "username": "test_bob",
+                "nickname": "乙同学",
+                "movie_title": "课堂测试电影乙",
+                "like_count": 0,
+                "liked": false
+              },
+              {
+                "id": 1,
+                "user_id": 2,
+                "movie_id": 1,
+                "rating": 4,
+                "content": "乙的第一条",
+                "created_at": "2026-12-11T22:30:41.302167+08:00",
+                "updated_at": "2026-12-11T22:30:41.302167+08:00",
+                "username": "test_bob",
+                "nickname": "乙同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "name": "片单创建修改及公开浏览",
+      "steps": "甲创建片单并改名，乙和访客查看",
+      "input": "片单名称、简介",
+      "expected": "名称简介正确保存；其他用户可查看；列表包含创建者",
+      "status": "PASS",
+      "actual": "HTTP状态：200×3、201×1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/collections",
+          "input": {
+            "name": "课堂片单",
+            "description": "课程演示用片单"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "name": "课堂片单",
+              "description": "课程演示用片单",
+              "created_at": "2026-12-11T22:30:41.893983+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "item_count": 0
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/api/collections/1",
+          "input": {
+            "name": "修改后的课堂片单",
+            "description": "修改简介"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "name": "修改后的课堂片单",
+              "description": "修改简介",
+              "created_at": "2026-12-11T22:30:41.893983+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "item_count": 0
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/collections/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "collection": {
+                "id": 1,
+                "user_id": 1,
+                "name": "修改后的课堂片单",
+                "description": "修改简介",
+                "created_at": "2026-12-11T22:30:41.893983+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "item_count": 0
+              },
+              "items": []
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/collections",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": [
+              {
+                "id": 1,
+                "user_id": 1,
+                "name": "修改后的课堂片单",
+                "description": "修改简介",
+                "created_at": "2026-12-11T22:30:41.893983+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "item_count": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "name": "片单作品与推荐语增删",
+      "steps": "向片单加入两部电影和推荐语，重复加入后移除一部",
+      "input": "movie1、movie2及各自note",
+      "expected": "作品数2；推荐语保留；重复409；移除后剩1部",
+      "status": "PASS",
+      "actual": "HTTP状态：200×3、201×3、409×1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/collections",
+          "input": {
+            "name": "课堂片单",
+            "description": "课程演示用片单"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "name": "课堂片单",
+              "description": "课程演示用片单",
+              "created_at": "2026-12-11T22:30:42.589910+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "item_count": 0
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections/1/items",
+          "input": {
+            "movie_id": 1,
+            "note": "推荐理由甲"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections/1/items",
+          "input": {
+            "movie_id": 2,
+            "note": "推荐理由乙"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections/1/items",
+          "input": {
+            "movie_id": 1,
+            "note": "重复"
+          },
+          "status_code": 409,
+          "response": {
+            "ok": false,
+            "error": "记录已存在，不能重复提交；已有评分请使用修改。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/collections/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "collection": {
+                "id": 1,
+                "user_id": 1,
+                "name": "课堂片单",
+                "description": "课程演示用片单",
+                "created_at": "2026-12-11T22:30:42.589910+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "item_count": 2
+              },
+              "items": [
+                {
+                  "movie_id": 1,
+                  "title": "课堂测试电影甲",
+                  "year": 2001,
+                  "note": "推荐理由甲",
+                  "added_at": "2026-12-11T22:30:42.628415+08:00"
+                },
+                {
+                  "movie_id": 2,
+                  "title": "课堂测试电影乙",
+                  "year": 2002,
+                  "note": "推荐理由乙",
+                  "added_at": "2026-12-11T22:30:42.667257+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/collections/1/items/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/collections/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "collection": {
+                "id": 1,
+                "user_id": 1,
+                "name": "课堂片单",
+                "description": "课程演示用片单",
+                "created_at": "2026-12-11T22:30:42.589910+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "item_count": 1
+              },
+              "items": [
+                {
+                  "movie_id": 2,
+                  "title": "课堂测试电影乙",
+                  "year": 2002,
+                  "note": "推荐理由乙",
+                  "added_at": "2026-12-11T22:30:42.667257+08:00"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "name": "删除片单级联清理条目",
+      "steps": "片单加入电影后删除整个片单",
+      "input": "含一个条目的片单",
+      "expected": "片单详情404；关联条目数0",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×2、404×1；SQL查询值：0；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/collections",
+          "input": {
+            "name": "课堂片单",
+            "description": "课程演示用片单"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "name": "课堂片单",
+              "description": "课程演示用片单",
+              "created_at": "2026-12-11T22:30:43.326715+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "item_count": 0
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections/1/items",
+          "input": {
+            "movie_id": 1,
+            "note": "待清理"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/collections/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/collections/1",
+          "input": null,
+          "status_code": 404,
+          "response": {
+            "ok": false,
+            "error": "片单不存在。"
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM collection_items WHERE collection_id=%s",
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "name": "评分短评所有权与身份伪造防护",
+      "steps": "乙修改删除甲短评，再通过JSON伪造甲身份发表",
+      "input": "乙请求带user_id=甲",
+      "expected": "修改删除均403；新短评作者仍为实际登录的乙",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×2、403×2；本站统计实测(均分/人数)：5.0/1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "甲的内容"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "甲的内容",
+              "created_at": "2026-12-11T22:30:43.942003+08:00",
+              "updated_at": "2026-12-11T22:30:43.942003+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/reviews/1",
+          "input": {
+            "rating": 1,
+            "content": "越权修改"
+          },
+          "status_code": 403,
+          "response": {
+            "ok": false,
+            "error": "只能修改或删除自己的内容。"
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/reviews/1",
+          "input": null,
+          "status_code": 403,
+          "response": {
+            "ok": false,
+            "error": "只能修改或删除自己的内容。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/2/reviews",
+          "input": {
+            "rating": 2,
+            "content": "伪造用户字段",
+            "user_id": 1
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 2,
+              "user_id": 2,
+              "movie_id": 2,
+              "rating": 2,
+              "content": "伪造用户字段",
+              "created_at": "2026-12-11T22:30:44.050383+08:00",
+              "updated_at": "2026-12-11T22:30:44.050383+08:00",
+              "username": "test_bob",
+              "nickname": "乙同学",
+              "movie_title": "课堂测试电影乙",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:43.507654+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "甲的内容",
+                  "created_at": "2026-12-11T22:30:43.942003+08:00",
+                  "updated_at": "2026-12-11T22:30:43.942003+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "甲的内容",
+                "created_at": "2026-12-11T22:30:43.942003+08:00",
+                "updated_at": "2026-12-11T22:30:43.942003+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "name": "片单所有权校验",
+      "steps": "乙尝试修改删除甲片单、添加或移除作品",
+      "input": "非所有者修改4种操作",
+      "expected": "全部403；甲片单与作品保持不变",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×2、403×4；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/collections",
+          "input": {
+            "name": "课堂片单",
+            "description": "课程演示用片单"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "name": "课堂片单",
+              "description": "课程演示用片单",
+              "created_at": "2026-12-11T22:30:44.674513+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "item_count": 0
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections/1/items",
+          "input": {
+            "movie_id": 1,
+            "note": "原推荐语"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/api/collections/1",
+          "input": {
+            "name": "越权",
+            "description": ""
+          },
+          "status_code": 403,
+          "response": {
+            "ok": false,
+            "error": "只能修改或删除自己的内容。"
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/collections/1",
+          "input": null,
+          "status_code": 403,
+          "response": {
+            "ok": false,
+            "error": "只能修改或删除自己的内容。"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections/1/items",
+          "input": {
+            "movie_id": 2,
+            "note": "越权"
+          },
+          "status_code": 403,
+          "response": {
+            "ok": false,
+            "error": "只能修改或删除自己的内容。"
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/collections/1/items/1",
+          "input": null,
+          "status_code": 403,
+          "response": {
+            "ok": false,
+            "error": "只能修改或删除自己的内容。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/collections/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "collection": {
+                "id": 1,
+                "user_id": 1,
+                "name": "课堂片单",
+                "description": "课程演示用片单",
+                "created_at": "2026-12-11T22:30:44.674513+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "item_count": 1
+              },
+              "items": [
+                {
+                  "movie_id": 1,
+                  "title": "课堂测试电影甲",
+                  "year": 2001,
+                  "note": "原推荐语",
+                  "added_at": "2026-12-11T22:30:44.812677+08:00"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "name": "个人记录查询",
+      "steps": "甲标记电影、发表评论并创建片单，读取个人主页",
+      "input": "想看记录、5星短评、课堂片单各1条",
+      "expected": "主页三类记录完整，且不包含他人的记录",
+      "status": "PASS",
+      "actual": "HTTP状态：200×2、201×3；全部断言通过。",
+      "details": [
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "想看"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/2/reviews",
+          "input": {
+            "rating": 5,
+            "content": "个人记录"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 2,
+              "rating": 5,
+              "content": "个人记录",
+              "created_at": "2026-12-11T22:30:45.497691+08:00",
+              "updated_at": "2026-12-11T22:30:45.497691+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影乙",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections",
+          "input": {
+            "name": "课堂片单",
+            "description": "课程演示用片单"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "name": "课堂片单",
+              "description": "课程演示用片单",
+              "created_at": "2026-12-11T22:30:45.540834+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "item_count": 0
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 3,
+            "content": "别人的记录"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 2,
+              "user_id": 2,
+              "movie_id": 1,
+              "rating": 3,
+              "content": "别人的记录",
+              "created_at": "2026-12-11T22:30:45.583289+08:00",
+              "updated_at": "2026-12-11T22:30:45.583289+08:00",
+              "username": "test_bob",
+              "nickname": "乙同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/users/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "user": {
+                "id": 1,
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "created_at": "2026-12-11T22:30:45.236783+08:00",
+                "follower_count": 0,
+                "following_count": 0,
+                "is_following": false
+              },
+              "statuses": [
+                {
+                  "movie_id": 1,
+                  "title": "课堂测试电影甲",
+                  "status": "想看",
+                  "updated_at": "2026-12-11T22:30:45.459120+08:00"
+                }
+              ],
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 2,
+                  "rating": 5,
+                  "content": "个人记录",
+                  "created_at": "2026-12-11T22:30:45.497691+08:00",
+                  "updated_at": "2026-12-11T22:30:45.497691+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影乙",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "collections": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "name": "课堂片单",
+                  "description": "课程演示用片单",
+                  "created_at": "2026-12-11T22:30:45.540834+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "item_count": 0
+                }
+              ],
+              "followers": [],
+              "following": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "name": "跨站写请求拦截",
+      "steps": "携带外部Origin尝试修改状态，再正常提交",
+      "input": "Origin=https://evil.example",
+      "expected": "外部Origin403；无Origin的本地测试请求成功且数据仅修改一次",
+      "status": "PASS",
+      "actual": "HTTP状态：200×3、403×1；本站统计实测(均分/人数)：无/0；全部断言通过。",
+      "details": [
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "看过"
+          },
+          "status_code": 403,
+          "response": {
+            "ok": false,
+            "error": "拒绝跨来源写入请求。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:45.664258+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "看过"
+          },
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:45.664258+08:00",
+                "avg_rating": null,
+                "rating_count": 0,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "reviews": [],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": "看过",
+              "own_review": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "name": "缺失资源与非法状态",
+      "steps": "查询不存在电影用户片单；提交未知状态",
+      "input": "id=999999；status=不存在的状态",
+      "expected": "资源404；状态400；数据库未保存未知状态",
+      "status": "PASS",
+      "actual": "HTTP状态：400×1、404×3；SQL查询值：0；全部断言通过。",
+      "details": [
+        {
+          "method": "GET",
+          "url": "/api/movies/999999",
+          "input": null,
+          "status_code": 404,
+          "response": {
+            "ok": false,
+            "error": "电影不存在。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/users/999999",
+          "input": null,
+          "status_code": 404,
+          "response": {
+            "ok": false,
+            "error": "用户不存在。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/collections/999999",
+          "input": null,
+          "status_code": 404,
+          "response": {
+            "ok": false,
+            "error": "片单不存在。"
+          }
+        },
+        {
+          "method": "PUT",
+          "url": "/api/movies/1/status",
+          "input": {
+            "status": "不存在的状态"
+          },
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "状态必须是想看、在看或看过。"
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM user_movie_status",
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "id": "T31",
+      "name": "建表脚本可重复执行",
+      "steps": "保存一条评分后，再执行schema.sql并查询",
+      "input": "重复执行相同建表脚本",
+      "expected": "执行成功；用户电影及原评分保留，统计仍为5星1人",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×1；本站统计实测(均分/人数)：5.0/1；SQL查询值：3；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:47.252514+08:00",
+              "updated_at": "2026-12-11T22:30:47.252514+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:46.814707+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "测试短评",
+                  "created_at": "2026-12-11T22:30:47.252514+08:00",
+                  "updated_at": "2026-12-11T22:30:47.252514+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "测试短评",
+                "created_at": "2026-12-11T22:30:47.252514+08:00",
+                "updated_at": "2026-12-11T22:30:47.252514+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM users",
+          "actual": 3
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "name": "SQL直接验证社区互动约束",
+      "steps": "先完成点赞、关注、片单加片，再绕过API重复插入及自关注",
+      "input": "重复点赞、重复关注、自关注、重复片单条目",
+      "expected": "重复写入SQLSTATE23505；自关注23514；原关系各保留一条",
+      "status": "PASS",
+      "actual": "HTTP状态：200×2、201×3；SQLSTATE：23505、23505、23514、23505；SQL查询值：1、1、1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "测试短评"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "测试短评",
+              "created_at": "2026-12-11T22:30:47.833981+08:00",
+              "updated_at": "2026-12-11T22:30:47.833981+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/users/2/follow",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections",
+          "input": {
+            "name": "课堂片单",
+            "description": "课程演示用片单"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "name": "课堂片单",
+              "description": "课程演示用片单",
+              "created_at": "2026-12-11T22:30:47.946767+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "item_count": 0
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/collections/1/items",
+          "input": {
+            "movie_id": 1,
+            "note": "唯一条目"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": null
+          }
+        },
+        {
+          "sql": "INSERT INTO review_likes(user_id,review_id) VALUES (%s,%s)",
+          "input": [
+            2,
+            1
+          ],
+          "sqlstate": "23505"
+        },
+        {
+          "sql": "INSERT INTO follows(follower_id,followee_id) VALUES (%s,%s)",
+          "input": [
+            1,
+            2
+          ],
+          "sqlstate": "23505"
+        },
+        {
+          "sql": "INSERT INTO follows(follower_id,followee_id) VALUES (%s,%s)",
+          "input": [
+            1,
+            1
+          ],
+          "sqlstate": "23514"
+        },
+        {
+          "sql": "INSERT INTO collection_items(collection_id,movie_id,note) VALUES (%s,%s,%s)",
+          "input": [
+            1,
+            1,
+            "重复"
+          ],
+          "sqlstate": "23505"
+        },
+        {
+          "sql": "SELECT count(*) FROM review_likes",
+          "actual": 1
+        },
+        {
+          "sql": "SELECT count(*) FROM follows",
+          "actual": 1
+        },
+        {
+          "sql": "SELECT count(*) FROM collection_items",
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "name": "清洗数据重复导入且保留本站评分",
+      "steps": "对已有作品连续两次运行导入函数，再检查作品、标签、来源短评和本站评分",
+      "input": "1部与测试库douban_id相同的清洗JSON记录",
+      "expected": "导入两次均成功；作品不重复；标签关联与来源短评各一份；本站5星评分保留",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×1；本站统计实测(均分/人数)：5.0/1；SQL查询值：3、2、1；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": "导入后仍须保留"
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "导入后仍须保留",
+              "created_at": "2026-12-11T22:30:48.658982+08:00",
+              "updated_at": "2026-12-11T22:30:48.658982+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "step": "清洗JSON连续导入两次",
+          "actual": "每次返回1部作品"
+        },
+        {
+          "sql": "SELECT count(*) FROM movies",
+          "actual": 3
+        },
+        {
+          "sql": "SELECT count(*) FROM movie_tags WHERE movie_id=%s",
+          "actual": 2
+        },
+        {
+          "sql": "SELECT count(*) FROM source_reviews WHERE movie_id=%s",
+          "actual": 1
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "重新导入的简介",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:00:00+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "导入后仍须保留",
+                  "created_at": "2026-12-11T22:30:48.658982+08:00",
+                  "updated_at": "2026-12-11T22:30:48.658982+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "重新导入的来源短评",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": {
+                "id": 1,
+                "user_id": 1,
+                "movie_id": 1,
+                "rating": 5,
+                "content": "导入后仍须保留",
+                "created_at": "2026-12-11T22:30:48.658982+08:00",
+                "updated_at": "2026-12-11T22:30:48.658982+08:00",
+                "username": "test_alice",
+                "nickname": "甲同学",
+                "movie_title": "课堂测试电影甲",
+                "like_count": 0,
+                "liked": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "name": "纯评分记录不提供短评点赞",
+      "steps": "甲仅打5星不写短评，乙尝试点赞",
+      "input": "rating=5，content为空字符串",
+      "expected": "评分成功并计入统计；点赞400；点赞记录数0",
+      "status": "PASS",
+      "actual": "HTTP状态：200×1、201×1、400×1；本站统计实测(均分/人数)：5.0/1；SQL查询值：0；全部断言通过。",
+      "details": [
+        {
+          "method": "POST",
+          "url": "/api/movies/1/reviews",
+          "input": {
+            "rating": 5,
+            "content": ""
+          },
+          "status_code": 201,
+          "response": {
+            "ok": true,
+            "data": {
+              "id": 1,
+              "user_id": 1,
+              "movie_id": 1,
+              "rating": 5,
+              "content": "",
+              "created_at": "2026-12-11T22:30:49.354635+08:00",
+              "updated_at": "2026-12-11T22:30:49.354635+08:00",
+              "username": "test_alice",
+              "nickname": "甲同学",
+              "movie_title": "课堂测试电影甲",
+              "like_count": 0,
+              "liked": false
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/reviews/1/like",
+          "input": null,
+          "status_code": 400,
+          "response": {
+            "ok": false,
+            "error": "这条记录只有评分，没有可点赞的短评。"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "input": null,
+          "status_code": 200,
+          "response": {
+            "ok": true,
+            "data": {
+              "movie": {
+                "id": 1,
+                "douban_id": "test-001",
+                "title": "课堂测试电影甲",
+                "year": 2001,
+                "director": "测试导演",
+                "summary": "用于课堂验收的独立测试数据",
+                "source_url": "https://movie.douban.com/subject/test-001/",
+                "source_rating": 9.8,
+                "fetched_at": "2026-12-11T22:30:48.915560+08:00",
+                "avg_rating": 5.0,
+                "rating_count": 1,
+                "tags": [
+                  "剧情",
+                  "喜剧"
+                ]
+              },
+              "star_counts": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "reviews": [
+                {
+                  "id": 1,
+                  "user_id": 1,
+                  "movie_id": 1,
+                  "rating": 5,
+                  "content": "",
+                  "created_at": "2026-12-11T22:30:49.354635+08:00",
+                  "updated_at": "2026-12-11T22:30:49.354635+08:00",
+                  "username": "test_alice",
+                  "nickname": "甲同学",
+                  "movie_title": "课堂测试电影甲",
+                  "like_count": 0,
+                  "liked": false
+                }
+              ],
+              "source_reviews": [
+                {
+                  "author": "来源示例作者",
+                  "content": "原站示例短评，不参与本站均分",
+                  "rating": 5,
+                  "source_url": "https://movie.douban.com/subject/test-001/comments"
+                }
+              ],
+              "own_status": null,
+              "own_review": null
+            }
+          }
+        },
+        {
+          "sql": "SELECT count(*) FROM review_likes",
+          "actual": 0
+        }
+      ]
+    }
+  ]
+}
